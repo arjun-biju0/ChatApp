@@ -9,9 +9,17 @@ import{Dialog,
 } from "@/components/ui/dialog"
 import { Button } from "../ui/button";
 import Image from "next/image";
-
+import {signIn} from "next-auth/react"
 
 export default function LoginModal(){
+
+    const handleLogin=()=>{
+      signIn("google",{
+        callbackUrl:"/dashboard",
+        redirect:true
+      })
+    }
+
     return (
         <Dialog>
       <DialogTrigger asChild>
@@ -26,7 +34,7 @@ export default function LoginModal(){
           </DialogDescription>
         </DialogHeader>
         {/* <Button variant="outline" onClick={handleGoogleLogin}> */}
-        <Button variant="outline" >
+        <Button variant="outline" onClick={handleLogin}>
           <Image
             src="/images/google.png"
             className=" mr-4"

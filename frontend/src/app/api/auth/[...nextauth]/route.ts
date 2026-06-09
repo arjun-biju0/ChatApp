@@ -1,4 +1,4 @@
-import NextAuth from "next-auth/next";
+import NextAuth from "next-auth";
 import {authOption} from "./options";
 
 const nextAuth= NextAuth(authOption);
