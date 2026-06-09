@@ -1,0 +1,42 @@
+"use client"
+import React from "react";
+import{Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
+    DialogTrigger
+} from "@/components/ui/dialog"
+import { Button } from "../ui/button";
+import Image from "next/image";
+
+
+export default function LoginModal(){
+    return (
+        <Dialog>
+      <DialogTrigger asChild>
+        <Button>Getting start</Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle className="text-2xl">Welcome to ChatApp</DialogTitle>
+          <DialogDescription>
+            ChatApp makes it effortless to create secure chat links and start
+            conversations in seconds.
+          </DialogDescription>
+        </DialogHeader>
+        {/* <Button variant="outline" onClick={handleGoogleLogin}> */}
+        <Button variant="outline" >
+          <Image
+            src="/images/google.png"
+            className=" mr-4"
+            width={25}
+            height={25}
+            alt="google"
+          />
+          Continue with Google
+        </Button>
+      </DialogContent>
+    </Dialog>
+    )
+}
