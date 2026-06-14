@@ -27,10 +27,12 @@ export async function fetchChatGroup(id: string) {
     cache: "no-cache",
   });
 
+  const body = await res.text();
   if (!res.ok) {
-    throw new Error("Failed to fetch data");
+    throw new Error(`Failed to fetch data: ${res.status}`);
   }
-  const response = await res.json();
+  // const response = await res.json();
+  const response = JSON.parse(body);
   if (response?.data) {
     return response?.data;
   }

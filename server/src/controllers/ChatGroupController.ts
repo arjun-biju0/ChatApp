@@ -32,7 +32,11 @@ class ChatGroupController{
             return res.json({message: "Chat group fetched! Success!!",data})
         }
         catch(error){
+             console.error("SHOW ERROR:", error);
 
+            return res.status(500).json({
+                message: "Internal Server Error"
+            });
         }
     }
     static async store(req: Request, res: Response){
