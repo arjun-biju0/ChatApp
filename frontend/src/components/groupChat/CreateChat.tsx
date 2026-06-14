@@ -16,6 +16,7 @@ import axios, { AxiosError } from 'axios';
 import { CustomUser } from '@/app/api/auth/[...nextauth]/options';
 import { toast } from 'sonner';
 import { CHAT_GROUP } from '@/lib/apiEndPoints';
+import { clearCache } from '@/actions/common';
 
 export default function CreateChat({user}:{user:CustomUser}) {
     const [open,setOpen]=useState(false);
